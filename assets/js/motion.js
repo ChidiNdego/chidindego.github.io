@@ -7,7 +7,7 @@
 	   now local.
 	2. assets/js/motion.js kept the same URL as the earlier subtle version, and
 	   GitHub Pages caches it for 10 minutes. The HTML/CSS could update while
-	   the browser kept the old script. Local CSS and JS now use ?v=3.
+	   the browser kept the old script. Local CSS and JS now use ?v=4.
 
 	Lenis is not started in Safari. Its smooth-wheel handling fights trackpad
 	scrolling there, so ScrollTrigger pins never advance. Chrome still gets Lenis.
@@ -27,7 +27,7 @@
 
 	if (reduce || !window.gsap || !window.ScrollTrigger) {
 		var fallback = document.querySelector("[data-rotate]");
-		if (fallback && !fallback.textContent.trim()) fallback.textContent = "BI Engineer";
+		if (fallback && !fallback.textContent.trim()) fallback.textContent = "Data & ML Engineer";
 		dropLoader();
 		return;
 	}
@@ -100,7 +100,7 @@
 		gsap.set(chars, { yPercent: 120 });
 		intro.to(chars, { yPercent: 0, duration: 0.85, stagger: 0.03, ease: "power4.out" }, countTime + 0.05);
 	}
-	intro.from(".kicker, .lede, .cta-row .btn, .scroll-cue", {
+	intro.from(".hero .kicker, .hero .role-slot, .hero .lede, .hero .cta-row .btn, .hero .scroll-cue", {
 		y: 40,
 		autoAlpha: 0,
 		duration: 0.65,
@@ -199,8 +199,7 @@
 		reveal(".edu li", { y: 40, scale: 0.98 });
 		reveal(".stat", { y: 50, scale: 0.94 });
 
-		var chipList = document.querySelector("#skills .skills");
-		if (chipList) {
+		document.querySelectorAll("#skills .skills, #research .skills").forEach(function (chipList) {
 			gsap.from(chipList.children, {
 				y: 24,
 				scale: 0.7,
@@ -212,7 +211,7 @@
 				scrollTrigger: { trigger: chipList, start: "top 85%", once: true },
 				clearProps: "opacity,transform"
 			});
-		}
+		});
 
 		var timeline = document.querySelector(".timeline");
 		if (timeline && !timeline.querySelector(".timeline-line")) {

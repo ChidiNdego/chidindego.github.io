@@ -205,15 +205,15 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 	line-height: 1.02;
 }
 .role-mask {
-	height: 1.35em;
-	overflow: hidden;
+	height: auto;
+	overflow: visible;
 	margin: 1rem 0 0.4rem;
 }
 .role-slot {
 	margin: 0;
 	font-size: clamp(1.5rem, 3vw, 2.3rem);
+	line-height: 1.2;
 	color: var(--blue);
-	min-height: 1.2em;
 }
 .lede {
 	max-width: 38rem;
@@ -300,6 +300,20 @@ h2 {
 .line-mask-inner, .char, .word { display: inline-block; }
 .edu { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .edu li { background: #fff; color: #171717; border: 1px solid #d5d0c6; border-radius: 999px; padding: 0.55rem 0.85rem; font-weight: 600; }
+.coursework {
+	margin: 0.9rem 0 0;
+	max-width: 48rem;
+	font-size: 0.98rem;
+	line-height: 1.55;
+}
+.coursework + .edu { margin-top: 1.1rem; }
+#research { padding-bottom: 1.5rem; }
+#experience.band { padding-top: 2.75rem; }
+#research,
+#experience,
+#skills,
+#projects,
+#contact { scroll-margin-top: calc(var(--nav) + 0.6rem); }
 
 .stats {
 	display: grid;
